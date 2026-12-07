@@ -47,3 +47,10 @@ All functions are exported from the package root.
 - `compareWeekDates(a, b)` — returns -1, 0, or 1.
 - `isValidWeekDate(year, week, day)` — returns a boolean. Does not throw.
 - `InvalidWeekDateError` — the error class thrown by constructors and functions for invalid input.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
